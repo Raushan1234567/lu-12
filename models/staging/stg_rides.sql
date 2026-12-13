@@ -7,7 +7,10 @@ with ranked as (
            updated_at::timestamptz as updated_at,
            source_file,
            source_line,
-           row_number() over (partition by ride_id) as rn
+            row_number() over (
+    partition by ride_id
+    order by updated_at desc, source_file desc, source_line desc
+)     as rn
     from {{ source('raw', 'rides') }}
 )
 
